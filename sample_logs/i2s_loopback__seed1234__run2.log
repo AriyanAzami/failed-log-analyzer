@@ -1,0 +1,10 @@
+# SYNTHETIC LOG for demo purposes
+# test=i2s_loopback seed=1234 run=2
+INFO  [t=0ns] tb_top: reset released
+INFO  [t=120ns] clk_gen: audio_clk locked at 12288kHz
+INFO  [t=410ns] i2s_tx: configured 48kHz, 16-bit stereo
+INFO  [t=560ns] i2s_rx: enabled, FIFO depth 64
+INFO  [t=910ns] dma: channel 2 armed, buffer 0x2000_0400
+ERROR [t=1532ns] i2s_rx: FIFO overflow at 0x4000_1A2C
+INFO  [t=1540ns] tb_top: stopping test after first error
+RESULT: FAIL

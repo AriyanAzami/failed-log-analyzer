@@ -1,0 +1,9 @@
+# SYNTHETIC LOG for demo purposes
+# test=uart_tx_rx seed=4242 run=3
+INFO  [t=0ns] tb_top: reset released
+INFO  [t=140ns] uart_tx: configured 921600 baud, 8N1
+INFO  [t=155ns] uart_rx: configured 921600 baud, 8N1
+INFO  [t=600ns] uart_tx: sending 256 random bytes
+INFO  [t=21800ns] uart_rx: 256 bytes received
+INFO  [t=21850ns] scoreboard: payload matches
+RESULT: PASS

@@ -1,0 +1,10 @@
+# SYNTHETIC LOG for demo purposes
+# test=dma_audio_buffer seed=1111 run=1
+INFO  [t=0ns] tb_top: reset released
+INFO  [t=95ns] clk_gen: audio_clk locked at 12288kHz
+INFO  [t=380ns] i2s_rx: enabled, FIFO depth 64
+INFO  [t=640ns] dma: ring buffer 0x2000_0800, 256 samples
+INFO  [t=1210ns] dma: channel 2 streaming to SRAM
+INFO  [t=18200ns] dma: 8 buffers transferred
+INFO  [t=18240ns] scoreboard: all samples match
+RESULT: PASS

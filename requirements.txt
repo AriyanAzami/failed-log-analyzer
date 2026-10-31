@@ -1,0 +1,2 @@
+# Optional: only needed for the --ai flag. The script runs without it.
+anthropic

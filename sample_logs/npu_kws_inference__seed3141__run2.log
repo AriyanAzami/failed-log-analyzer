@@ -1,0 +1,11 @@
+# SYNTHETIC LOG for demo purposes
+# test=npu_kws_inference seed=3141 run=2
+INFO  [t=0ns] tb_top: reset released
+INFO  [t=150ns] npu: weights loaded from 0x0810_0000
+INFO  [t=730ns] i2s_rx: enabled, FIFO depth 64
+INFO  [t=1020ns] dma: channel 2 streaming to NPU input buffer
+INFO  [t=2300ns] npu: keyword model armed, frame size 512
+ERROR [t=5120ns] i2s_rx: FIFO overflow at 0x4000_0C88
+ERROR [t=5480ns] npu: input frame incomplete, got 312 of 512 samples
+FATAL [t=6020ns] npu: inference watchdog expired
+RESULT: FAIL

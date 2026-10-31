@@ -1,0 +1,12 @@
+# SYNTHETIC LOG for demo purposes
+# test=dma_audio_buffer seed=2048 run=1
+INFO  [t=0ns] tb_top: reset released
+INFO  [t=95ns] clk_gen: audio_clk locked at 12288kHz
+INFO  [t=380ns] i2s_rx: enabled, FIFO depth 64
+INFO  [t=640ns] dma: ring buffer 0x2000_0800, 256 samples
+INFO  [t=1210ns] dma: channel 2 streaming to SRAM
+ERROR [t=2877ns] i2s_rx: FIFO overflow at 0x4000_2B40
+ERROR [t=2951ns] dma: buffer underrun on channel 2
+ERROR [t=3204ns] scoreboard: audio sample mismatch, expected 32'h0000_7FFF got 32'h0000_0000
+ERROR [t=3310ns] dma: transfer aborted at 0x2000_0A80
+RESULT: FAIL

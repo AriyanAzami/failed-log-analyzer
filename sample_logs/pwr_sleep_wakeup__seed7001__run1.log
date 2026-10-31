@@ -1,0 +1,11 @@
+# SYNTHETIC LOG for demo purposes
+# test=pwr_sleep_wakeup seed=7001 run=1
+INFO  [t=0ns] tb_top: reset released
+INFO  [t=210ns] pwr_ctrl: retention enabled for always-on domain
+INFO  [t=5400ns] pwr_ctrl: entering deep sleep
+INFO  [t=43200ns] rtc: wakeup event asserted
+FATAL [t=48210ns] pwr_ctrl: wakeup handshake timeout after 5000ns (pwr_fsm.sv:318) seed=7001
+ERROR [t=48300ns] clk_gen: audio_clk not locked
+ERROR [t=48355ns] i2s_rx: no bit clock detected
+ERROR [t=48400ns] sensor_if: read returned X at 0x4001_0010
+RESULT: FAIL

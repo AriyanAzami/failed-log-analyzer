@@ -1,0 +1,9 @@
+# SYNTHETIC LOG for demo purposes
+# test=pwr_sleep_wakeup seed=1111 run=1
+INFO  [t=0ns] tb_top: reset released
+INFO  [t=210ns] pwr_ctrl: retention enabled for always-on domain
+INFO  [t=5400ns] pwr_ctrl: entering deep sleep
+INFO  [t=43200ns] rtc: wakeup event asserted
+INFO  [t=45120ns] pwr_ctrl: wakeup handshake complete
+INFO  [t=45900ns] sensor_if: registers restored
+RESULT: PASS

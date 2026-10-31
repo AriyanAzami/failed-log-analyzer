@@ -1,0 +1,9 @@
+# SYNTHETIC LOG for demo purposes
+# test=spi_flash_read seed=2222 run=1
+INFO  [t=0ns] tb_top: reset released
+INFO  [t=180ns] spi0: clock divider set, 40MHz
+INFO  [t=420ns] spi_flash: JEDEC ID read ok
+INFO  [t=900ns] spi_flash: fast read of 4096 bytes from 0x0800_2000
+INFO  [t=7900ns] spi_flash: 4096 bytes read
+INFO  [t=7950ns] scoreboard: CRC ok
+RESULT: PASS

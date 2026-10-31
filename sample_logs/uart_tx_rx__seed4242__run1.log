@@ -1,0 +1,9 @@
+# SYNTHETIC LOG for demo purposes
+# test=uart_tx_rx seed=4242 run=1
+INFO  [t=0ns] tb_top: reset released
+INFO  [t=140ns] uart_tx: configured 921600 baud, 8N1
+INFO  [t=155ns] uart_rx: configured 921600 baud, 8N1
+INFO  [t=600ns] uart_tx: sending 256 random bytes
+ERROR [t=8812ns] uart_rx: framing error on byte 17, stop bit low
+INFO  [t=8820ns] tb_top: stopping test after first error
+RESULT: FAIL
