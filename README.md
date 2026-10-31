@@ -2,7 +2,7 @@
 
 **A morning report for hardware regressions: which failures share one cause, which ones are real, and what to rerun first.**
 
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB) ![Standard library only](https://img.shields.io/badge/dependencies-stdlib%20only-2EA44F) ![Prototype](https://img.shields.io/badge/status-prototype-orange)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB) ![Core uses the standard library only](https://img.shields.io/badge/core-stdlib%20only-2EA44F) ![Prototype](https://img.shields.io/badge/status-prototype-orange)
 
 > [!NOTE]
 > This is a small prototype I built after an interview. All logs are synthetic.
@@ -41,7 +41,24 @@ python analyze.py sample_logs/ [--out report.md] [--ai]
 python -m unittest
 ```
 
-Needs only Python 3.10+. `--ai` also needs `pip install -r requirements.txt` and `ANTHROPIC_API_KEY`. Without them it is skipped and everything else runs as normal.
+The core needs only Python 3.10+. `--ai` also needs `pip install -r requirements.txt` and `ANTHROPIC_API_KEY`. Without them it is skipped and everything else runs as normal.
+
+## Ask it from an AI assistant (optional)
+
+`mcp_server.py` is an [MCP](https://modelcontextprotocol.io) server, so an engineer's AI assistant can query the same deterministic ranking as `report.md`. Any MCP client works. For Claude Code:
+
+```bash
+pip install -r requirements.txt
+claude mcp add failed-logs -- python /path/to/mcp_server.py /path/to/sample_logs
+```
+
+| Tool | Question it answers |
+| --- | --- |
+| `triage` | Where do I start? Ranked failure groups with next steps. |
+| `get_group` | Why is this ranked here? Fail rate per test and seed, example errors, log names. |
+| `read_log` | What does the log say? One log from the folder. |
+
+All three are read-only and locked to the folder given at startup.
 
 ## Design choices
 
@@ -69,5 +86,5 @@ Condensed from [report.md](report.md):
 - **Real log formats vary,** so the parsing rules need adapting to each simulator and testbench.
 - **One run proves little.** A failure with no reruns shows as `1/1` with "rerun to confirm". The tool reads reruns but does not launch them.
 - **Next:** link each failure group to the commits since its last passing run.
-- **Next:** expose it as an MCP server so engineers' AI assistants can query it.
 - **Next:** run it nightly so the report is waiting each morning.
+- **Next:** cache parsed results, because the MCP server re-reads every log on each call.

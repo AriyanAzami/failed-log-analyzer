@@ -1,2 +1,3 @@
-# Optional: only needed for the --ai flag. The script runs without it.
+# Optional: analyze.py runs without these. anthropic is for --ai, mcp is for mcp_server.py.
 anthropic
+mcp>=2

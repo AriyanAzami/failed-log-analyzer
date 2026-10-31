@@ -10,6 +10,7 @@ a summary to each group and never changes the ranking.
 import argparse
 import os
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -62,7 +63,7 @@ def read_run(path):
     """Parse one log file into a run dict, or None if the filename doesn't match."""
     match = FILENAME_PATTERN.fullmatch(path.name)
     if not match:
-        print(f"Skipping {path.name}: expected <test>__seed<N>__run<N>.log")
+        print(f"Skipping {path.name}: expected <test>__seed<N>__run<N>.log", file=sys.stderr)
         return None
 
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
